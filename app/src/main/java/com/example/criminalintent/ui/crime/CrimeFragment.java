@@ -3,73 +3,73 @@ package com.example.criminalintent.ui.crime;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.text.format.DateFormat;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.criminalintent.R;
 import com.example.criminalintent.model.Crime;
+import com.example.criminalintent.model.CrimeLab;
+
+import java.util.UUID;
 
 public class CrimeFragment extends Fragment {
 
-    private Crime mCrime;
+    private static final String ARG_CRIME_ID = "crime_id";
 
+    private Crime mCrime;
     private EditText mTitleField;
     private Button mDateButton;
     private CheckBox mSolvedCheckBox;
 
-    public CrimeFragment() {
-        // Required empty public constructor
-    }
+    public static CrimeFragment newInstance(UUID crimeId) {
+        Bundle args = new Bundle();
+        args.putSerializable(ARG_CRIME_ID, crimeId);
 
-    // Optional: you can add a factory method later if passing a crime ID
-    public static CrimeFragment newInstance() {
-        return new CrimeFragment();
+        CrimeFragment fragment = new CrimeFragment();
+        fragment.setArguments(args);
+        return fragment;
     }
 
     @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
+    public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // For now, just create a new Crime object
-        mCrime = new Crime();
+        UUID crimeId = (UUID) getArguments().getSerializable(ARG_CRIME_ID);
+        mCrime = CrimeLab.get(requireContext()).getCrime(crimeId);
     }
 
-    @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.fragment_crime, container, false);
 
-        // --- Title EditText ---
         mTitleField = view.findViewById(R.id.crime_title);
+        mDateButton = view.findViewById(R.id.crime_date);
+        mSolvedCheckBox = view.findViewById(R.id.crime_solved);
+
         mTitleField.setText(mCrime.getTitle());
+        mDateButton.setText(DateFormat.format("EEEE, MMM dd, yyyy", mCrime.getDate()));
+        mSolvedCheckBox.setChecked(mCrime.isSolved());
+
         mTitleField.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                mCrime.setTitle(s.toString());
+            public void beforeTextChanged(CharSequence c, int s, int c1, int a) {}
+            public void onTextChanged(CharSequence c, int s, int b, int c1) {
+                mCrime.setTitle(c.toString());
             }
-            @Override public void afterTextChanged(Editable s) {}
+            public void afterTextChanged(Editable e) {}
         });
 
-        // --- Date Button ---
-        mDateButton = view.findViewById(R.id.crime_date);
-        mDateButton.setText(mCrime.getDate().toString());
-        mDateButton.setEnabled(false); // just display date for now
-
-        // --- Solved Checkbox ---
-        mSolvedCheckBox = view.findViewById(R.id.crime_solved);
-        mSolvedCheckBox.setChecked(mCrime.isSolved());
-        mSolvedCheckBox.setOnCheckedChangeListener((buttonView, isChecked) -> mCrime.setSolved(isChecked));
+        mSolvedCheckBox.setOnCheckedChangeListener((buttonView, isChecked) ->
+                mCrime.setSolved(isChecked));
 
         return view;
     }
