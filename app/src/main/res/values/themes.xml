@@ -1,5 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
+<<<<<<< HEAD
     <style name="Base.Theme.CriminalIntent" parent="Theme.AppCompat.DayNight.DarkActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/navy_blue</item>
@@ -8,6 +9,11 @@
 
         <!-- Customize your theme here. -->
         <item name="android:statusBarColor">@color/navy_blue_dark</item>
+=======
+    <style name="Base.Theme.CriminalIntent" parent="Theme.Material3.DayNight">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+>>>>>>> 120f4673252a0b5593a536eaa1580ece32720806
     </style>
 
     <style name="Theme.CriminalIntent" parent="Base.Theme.CriminalIntent" />

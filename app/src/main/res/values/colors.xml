@@ -2,6 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+<<<<<<< HEAD
     <color name="green">#FF00FF00</color>
     <color name="red">#FFFF0000</color>
 
@@ -10,4 +11,6 @@
     <color name="navy_blue_dark">#000050</color>
     <color name="navy_blue_light">#4040A0</color>
     <color name="navy_blue_accent">#0000FF</color>
+=======
+>>>>>>> 120f4673252a0b5593a536eaa1580ece32720806
 </resources>
